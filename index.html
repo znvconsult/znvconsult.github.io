@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Интерактивная карта статей 98.º-103.º Lei n.º 23/2007 о воссоединении семьи в Португалии.">
+<meta name="theme-color" content="#f6f5f2">
+<title>Воссоединение семьи — Lei n.º 23/2007, Artigos 98.º-103.º</title>
+<style>
+:root {
+  --bg:#f6f5f2; --paper:#fff; --text:#202423; --muted:#68706d; --line:#d9ddda;
+  --accent:#285b50; --accent2:#e9f1ee; --soft:#f0efeb; --warn:#fff7df;
+  --max:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(246,245,242,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.header-inner{max-width:var(--max);margin:auto;padding:13px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{font-weight:650} .brand span{font-weight:400;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.small-btn,.xref,.tree-link{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:10px;padding:8px 11px}
+nav button:hover,.small-btn:hover,.xref:hover{border-color:var(--accent)}
+main{max-width:var(--max);margin:auto;padding:26px 18px 70px}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(28px,5vw,47px);line-height:1.08;margin:7px 0 14px;letter-spacing:-.03em}
+.kicker,.eyebrow,.meta{color:var(--muted);font-size:.9rem}
+.notice{background:var(--warn);border:1px solid #ead79b;border-radius:14px;padding:14px 16px;margin:18px 0}
+.mapline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.node{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.article-card{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:18px;color:var(--text)}
+.article-card:hover{border-color:var(--accent)}
+.article-card strong{display:block;font-size:1.07rem;margin:3px 0 6px}
+.article-head{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.article-head h1{font-size:clamp(25px,4vw,39px);line-height:1.14;margin:4px 0 8px}
+.callout{background:var(--accent2);border-radius:15px;padding:16px 18px;margin:18px 0}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:85px}
+.toc ul{list-style:none;margin:9px 0;padding:0}
+.toc li{margin:5px 0}
+.toc ul ul{padding-left:16px}
+.tree-link{display:inline-block;padding:4px 8px;text-decoration:none;font-size:.93rem}
+.provision{scroll-margin-top:92px;border-top:1px solid var(--line);padding:19px 0}
+.provision.child{margin-left:17px;padding-left:17px;border-left:2px solid var(--line)}
+.provision-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.provision-label{font-weight:700}
+.deep{font-size:.82rem;text-decoration:none}
+details{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:650}
+.official{white-space:pre-wrap;margin-top:12px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.explain{background:var(--accent2);border-radius:13px;padding:13px 15px;margin-top:11px}
+.explain-title{font-size:.78rem;letter-spacing:.06em;font-weight:700;color:var(--accent)}
+.status{font-size:.83rem;color:var(--muted);margin-top:8px}
+.links-block{margin-top:11px}
+.links-title{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.xref{padding:5px 8px;margin:3px 4px 3px 0;font-size:.86rem}
+.external{display:inline-block;border:1px dashed var(--line);border-radius:9px;padding:5px 8px;margin:3px 4px 3px 0;font-size:.86rem}
+.provenance{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}
+.provenance ul{padding-left:19px}
+.searchbox{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 13px;margin:10px 0 18px}
+.result{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px 14px;margin:9px 0;color:var(--text)}
+.result:hover{border-color:var(--accent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px}
+.footer-note{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+@media(max-width:760px){
+  .header-inner{align-items:flex-start;flex-direction:column}
+  .brand span{display:none}
+  main{padding-top:18px}
+  .cards,.about-grid{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}
+  .article-head{display:block}
+  .article-head .small-btn{display:inline-block;margin-top:10px}
+  .provision.child{margin-left:7px;padding-left:11px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">ZNV Consult <span>· интерактивная карта закона</span></div>
+    <nav aria-label="Навигация">
+      <button id="homeBtn" type="button">Статьи</button>
+      <button id="searchBtn" type="button">Поиск</button>
+      <button id="aboutBtn" type="button">О проекте</button>
+    </nav>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<script>
+const DATA = {"checked": "19 августа 2026", "articles": [{"n": "98", "title": "Direito ao reagrupamento familiar", "q": "Когда возникает право и какие сроки действуют?", "overview": "Статья устанавливает общее правило о праве на воссоединение семьи, требуемый срок действия ВНЖ, исключения из этого срока и отдельное правило для признанных беженцев. Круг членов семьи определяется следующими статьями.", "provenance": "Действующая редакция установлена Lei n.º 61/2025, de 22 de outubro. Она применяется к административным процедурам и судебным процессам, начатым после 23 октября 2025 года.", "transition": "Для дел, начатых раньше 23 октября 2025 года, новую редакцию нельзя применять автоматически. Кроме того, Lei n.º 61/2025 устанавливала отдельное временное правило на 180 дней для родственников, уже находившихся в Португалии.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Lei n.º 61/2025", "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426"]], "provisions": [{"id": "art-98-n1", "label": "n.º 1", "text": "O titular de autorização de residência válida há pelo menos dois anos tem direito ao reagrupamento familiar com os membros da família abrangidos pelos artigos 99.º e 100.º, desde que com ele tenham coabitado ou que dele dependam, independentemente de os laços familiares serem anteriores ou posteriores à entrada do residente em território nacional.", "note": "Общее правило: право на воссоединение имеет держатель ВНЖ, действительного не менее двух лет, если соответствующий член семьи ранее жил вместе с ним либо зависит от него. Семейная связь может возникнуть как до, так и после въезда держателя ВНЖ в Португалию.", "status": "DIRECT", "refs": ["art-99", "art-100"]}, {"id": "art-98-n2", "label": "n.º 2", "text": "O período de duração da autorização de residência previsto no número anterior é de 15 meses relativamente ao cônjuge ou equiparado que com o titular tenha coabitado durante, pelo menos, 18 meses no período imediatamente anterior à entrada deste em território nacional.", "note": "Для супруга или партнёра, отношения с которым приравниваются законом к браку, требуемый период действия ВНЖ составляет 15 месяцев, если держатель ВНЖ жил с этим человеком не менее 18 месяцев непосредственно перед своим въездом в Португалию.", "status": "DIRECT", "refs": ["art-98-n1"]}, {"id": "art-98-n3", "label": "n.º 3", "text": "O prazo previsto no n.º 1 não se aplica aos seguintes membros da família do requerente:", "note": "Для перечисленных ниже членов семьи двухлетнее требование из пункта 1 не действует.", "status": "DIRECT", "refs": ["art-98-n1"], "children": [{"id": "art-98-n3-a", "label": "a)", "text": "Menores ou incapazes a cargo;", "note": "Несовершеннолетние или юридически недееспособные лица, находящиеся на содержании заявителя.", "status": "DIRECT"}, {"id": "art-98-n3-b", "label": "b)", "text": "Cônjuge ou equiparado que seja, com o titular de autorização de residência, progenitor ou adotante de menor ou incapaz a cargo;", "note": "Супруг или партнёр, отношения с которым приравниваются законом к браку, если он вместе с держателем ВНЖ является родителем или усыновителем несовершеннолетнего либо юридически недееспособного лица, находящегося на содержании.", "status": "DIRECT"}, {"id": "art-98-n3-c", "label": "c)", "text": "Membros da família do titular de autorização de residência concedida ao abrigo dos artigos 90.º, 90.º-A ou 121.º-A.", "note": "Члены семьи держателя ВНЖ, выданного на основании статей 90.º, 90.º-A или 121.º-A. Содержание этих статей находится за пределами пилота.", "status": "DIRECT", "external": ["Art. 90.º", "Art. 90.º-A", "Art. 121.º-A"]}]}, {"id": "art-98-n4", "label": "n.º 4", "text": "O prazo previsto nos n.os 1 e 2 pode ser dispensado ou reduzido em casos excecionais devidamente fundamentados, por despacho do membro do Governo responsável pela área das migrações, tendo em consideração a natureza e a solidez dos laços familiares da pessoa e a efetividade da sua integração em Portugal, à luz dos princípios da dignidade da pessoa humana e da proporcionalidade.", "note": "В исключительном и обоснованном случае двухлетний или 15-месячный срок может быть отменён для конкретного случая либо сокращён. Такое решение принимает член Правительства, отвечающий за миграцию, с учётом семейных связей, интеграции в Португалии и названных в законе принципов.", "status": "DIRECT", "refs": ["art-98-n1", "art-98-n2"]}, {"id": "art-98-n5", "label": "n.º 5", "text": "O refugiado, reconhecido nos termos da lei que regula o asilo, tem direito ao reagrupamento familiar com os membros da sua família que se encontrem no território nacional ou fora dele, sem prejuízo das disposições legais que reconheçam o estatuto de refugiado aos familiares.", "note": "Признанный беженец имеет право на воссоединение с членами семьи независимо от того, находятся они в Португалии или за её пределами. Для полного понимания этой нормы необходимо также учитывать законодательство об убежище.", "status": "CONTEXT_REQUIRED", "external": ["Законодательство об убежище"]}]}, {"n": "99", "title": "Membros da família", "q": "Кого закон считает членом семьи?", "overview": "Статья перечисляет, кого закон относит к членам семьи для воссоединения, и устанавливает отдельные правила для некоторых категорий заявителей.", "provenance": "Пункты 1-5 сверены с официальной републикацией Lei n.º 18/2022. Lei n.º 61/2025 добавила пункт 6; это изменение применяется к процедурам и судебным процессам, начатым после 23 октября 2025 года.", "transition": "Переходное правило Lei n.º 61/2025 имеет значение для применимости нового пункта 6 к конкретной процедуре.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Lei n.º 18/2022 — републикация", "https://diariodarepublica.pt/dr/detalhe/lei/18-2022-200268064"], ["Lei n.º 61/2025 — n.º 6", "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426"]], "provisions": [{"id": "art-99-n1", "label": "n.º 1", "text": "Para efeitos do disposto no artigo anterior, consideram-se membros da família do residente:", "note": "Основной перечень родственников, которые для целей предыдущей статьи считаются членами семьи держателя ВНЖ.", "status": "DIRECT", "refs": ["art-98"], "children": [{"id": "art-99-n1-a", "label": "a)", "text": "O cônjuge;", "note": "Супруг.", "status": "DIRECT"}, {"id": "art-99-n1-b", "label": "b)", "text": "Os filhos menores ou incapazes a cargo do casal ou de um dos cônjuges;", "note": "Несовершеннолетние или юридически недееспособные дети, находящиеся на содержании супружеской пары либо одного из супругов.", "status": "DIRECT"}, {"id": "art-99-n1-c", "label": "c)", "text": "Os menores adotados pelo requerente quando não seja casado, pelo requerente ou pelo cônjuge, por efeito de decisão da autoridade competente do país de origem, desde que a lei desse país reconheça aos adotados direitos e deveres idênticos aos da filiação natural e que a decisão seja reconhecida por Portugal;", "note": "Усыновлённые несовершеннолетние в случаях, перечисленных в норме, если усыновление основано на решении компетентного органа страны происхождения, закон этой страны приравнивает права и обязанности усыновлённого ребёнка к обычным отношениям родителя и ребёнка, а само решение признано Португалией.", "status": "DIRECT"}, {"id": "art-99-n1-d", "label": "d)", "text": "Os filhos maiores, a cargo do casal ou de um dos cônjuges, que sejam solteiros e se encontrem a estudar num estabelecimento de ensino em Portugal;", "note": "Совершеннолетние дети, которые не состоят в браке, находятся на содержании супружеской пары либо одного из супругов и учатся в учебном заведении в Португалии.", "status": "DIRECT"}, {"id": "art-99-n1-e", "label": "e)", "text": "Os filhos maiores, a cargo do casal ou de um dos cônjuges, que sejam solteiros e se encontrem a estudar, sempre que o titular do direito ao reagrupamento tenha autorização de residência concedida ao abrigo do artigo 90.º-A;", "note": "Совершеннолетние дети, которые не состоят в браке, находятся на содержании супружеской пары либо одного из супругов и учатся, если ВНЖ заявителя выдан на основании статьи 90.º-A.", "status": "DIRECT", "external": ["Art. 90.º-A"]}, {"id": "art-99-n1-f", "label": "f)", "text": "Os ascendentes na linha reta e em 1.º grau do residente ou do seu cônjuge, desde que se encontrem a seu cargo;", "note": "Родители держателя ВНЖ или его супруга, если они находятся на его содержании.", "status": "DIRECT"}, {"id": "art-99-n1-g", "label": "g)", "text": "Os irmãos menores, desde que se encontrem sob tutela do residente, de harmonia com decisão proferida pela autoridade competente do país de origem e desde que essa decisão seja reconhecida por Portugal.", "note": "Несовершеннолетние братья и сёстры, если над ними установлена опека держателя ВНЖ по решению компетентного органа страны происхождения и это решение признано Португалией.", "status": "DIRECT"}]}, {"id": "art-99-n2", "label": "n.º 2", "text": "Consideram-se ainda membros da família para efeitos de reagrupamento familiar do refugiado menor não acompanhado:", "note": "Для несовершеннолетнего беженца без сопровождения закон дополнительно относит к членам семьи перечисленных ниже лиц.", "status": "DIRECT", "children": [{"id": "art-99-n2-a", "label": "a)", "text": "Os ascendentes diretos em 1.º grau;", "note": "Родители несовершеннолетнего беженца.", "status": "DIRECT"}, {"id": "art-99-n2-b", "label": "b)", "text": "O seu tutor legal ou qualquer outro familiar, se o refugiado não tiver ascendentes diretos ou não for possível localizá-los.", "note": "Его законный опекун или другой родственник, если родителей нет либо их невозможно найти.", "status": "DIRECT"}]}, {"id": "art-99-n3", "label": "n.º 3", "text": "Consideram-se membros da família para efeitos de reagrupamento familiar do titular de autorização de residência para estudo, estágio profissional não remunerado ou voluntariado apenas os mencionados nas alíneas a) a c) do n.º 1.", "note": "Для держателя ВНЖ для учёбы, неоплачиваемой профессиональной стажировки или волонтёрства закон ограничивает круг членов семьи категориями из подпунктов a)-c) пункта 1.", "status": "DIRECT", "refs": ["art-99-n1-a", "art-99-n1-b", "art-99-n1-c"]}, {"id": "art-99-n4", "label": "n.º 4", "text": "O reagrupamento familiar com filho menor ou incapaz de um dos cônjuges depende da autorização do outro progenitor ou de decisão de autoridade competente de acordo com a qual o filho lhe tenha sido confiado.", "note": "Для воссоединения с несовершеннолетним или юридически недееспособным ребёнком одного из супругов требуется согласие другого родителя либо решение компетентного органа, по которому ребёнок находится под заботой этого супруга.", "status": "DIRECT"}, {"id": "art-99-n5", "label": "n.º 5", "text": "Para efeitos do disposto no n.º 2 considera-se menor não acompanhado o nacional de um Estado terceiro ou apátrida, com idade inferior a 18 anos, que:", "note": "Для пункта 2 несовершеннолетним без сопровождения считается гражданин третьей страны или лицо без гражданства младше 18 лет, если выполняется одна из перечисленных ниже ситуаций.", "status": "DIRECT", "refs": ["art-99-n2"], "children": [{"id": "art-99-n5-a", "label": "a)", "text": "Tenha entrado no território nacional não acompanhado nem se encontre a cargo de adulto responsável, por força da lei ou costume; ou", "note": "Он въехал в Португалию без сопровождения и не находится под ответственностью взрослого, который отвечает за него по закону или обычаю.", "status": "DIRECT"}, {"id": "art-99-n5-b", "label": "b)", "text": "Seja abandonado após a sua entrada em território nacional.", "note": "После въезда в Португалию он был оставлен без сопровождающего его взрослого.", "status": "DIRECT"}]}, {"id": "art-99-n6", "label": "n.º 6", "text": "O direito ao reagrupamento de cônjuge ou equiparado depende de o casamento ou a união de facto serem válidos e reconhecidos nos termos da lei portuguesa, e de o requerente do reagrupamento e o seu cônjuge ou equiparado terem uma idade mínima de 18 anos à data do pedido.", "note": "Для воссоединения с супругом или партнёром в фактическом союзе брак либо фактический союз должен быть действительным и признаваться по португальскому праву. На дату подачи и заявителю, и супругу либо партнёру должно быть не менее 18 лет.", "status": "DIRECT", "external": ["Португальское право о признании брака или фактического союза"]}]}, {"n": "100", "title": "União de facto", "q": "Что предусмотрено для фактического союза?", "overview": "Статья регулирует воссоединение с партнёром, с которым заявитель состоит в фактическом союзе без зарегистрированного брака, а также с некоторыми детьми такого партнёра.", "provenance": "Действующий текст статьи сверён с официальной републикацией Lei n.º 18/2022. Текст статьи ранее изменялся Lei n.º 29/2012.", "transition": "Специального переходного положения 2025 года для текста этой статьи нет: Lei n.º 61/2025 её не изменяла.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Lei n.º 18/2022 — републикация", "https://diariodarepublica.pt/dr/detalhe/lei/18-2022-200268064"], ["Lei n.º 29/2012", "https://diariodarepublica.pt/dr/detalhe/lei/29-2012-175291"]], "provisions": [{"id": "art-100-n1", "label": "n.º 1", "text": "O reagrupamento familiar pode ser autorizado com:", "note": "Воссоединение может быть разрешено с двумя перечисленными ниже категориями лиц.", "status": "DIRECT", "children": [{"id": "art-100-n1-a", "label": "a)", "text": "O parceiro que mantenha, em território nacional ou fora dele, com o cidadão estrangeiro residente uma união de facto, devidamente comprovada nos termos da lei;", "note": "Партнёр, с которым держатель ВНЖ состоит в фактическом союзе, надлежащим образом подтверждённом в соответствии с законом. Такой союз может существовать как в Португалии, так и за её пределами.", "status": "CONTEXT_REQUIRED", "external": ["Правила подтверждения фактического союза"]}, {"id": "art-100-n1-b", "label": "b)", "text": "Os filhos solteiros menores ou incapazes, incluindo os filhos adotados do parceiro de facto, desde que estes lhe estejam legalmente confiados.", "note": "Не состоящие в браке несовершеннолетние или юридически недееспособные дети фактического партнёра, включая усыновлённых, если по закону ответственность за этих детей возложена на этого партнёра.", "status": "DIRECT"}]}, {"id": "art-100-n2", "label": "n.º 2", "text": "Ao reagrupamento familiar nos termos do número anterior são aplicáveis, com as necessárias adaptações, as disposições relativas ao exercício do direito ao reagrupamento familiar.", "note": "К воссоединению с лицами из пункта 1 применяются правила об осуществлении права на воссоединение семьи с необходимыми для этой ситуации адаптациями. Какие именно адаптации требуются в конкретном случае, сама эта норма не перечисляет.", "status": "SYSTEMATIC", "refs": ["art-100-n1"], "related": ["art-101"]}]}, {"n": "101", "title": "Condições de exercício do direito ao reagrupamento familiar", "q": "Какие условия нужно выполнить?", "overview": "Статья устанавливает требования к жилью и средствам для содержания семьи, исключение для беженцев, интеграционные меры после выдачи ВНЖ и условия, связанные с его продлением.", "provenance": "Действующая редакция установлена Lei n.º 61/2025, de 22 de outubro и применяется к административным процедурам и судебным процессам, начатым после 23 октября 2025 года.", "transition": "Статья прямо предусматривает дополнительные portarias и decreto regulamentar. Их содержание требует отдельной нормативной проверки и не подменяется в этом пилоте старой подзаконной базой.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Lei n.º 61/2025", "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426"]], "provisions": [{"id": "art-101-n1", "label": "n.º 1", "text": "Para o exercício do direito ao reagrupamento familiar deve o requerente dispor de:", "note": "По общему правилу заявитель должен выполнить два условия: иметь подходящее жильё и достаточные средства для содержания семьи.", "status": "DIRECT", "children": [{"id": "art-101-n1-a", "label": "a)", "text": "Alojamento, comprovadamente próprio ou arrendado, considerado normal para uma família comparável na mesma região em território nacional, e que satisfaça as normas gerais de segurança e salubridade, tal como definido por portaria dos membros do Governo responsáveis pelas áreas das migrações e da habitação;", "note": "Жильё должно быть подтверждённо собственным или арендованным, соответствовать обычному для сопоставимой семьи в том же регионе и отвечать общим требованиям безопасности и санитарного состояния. Конкретные критерии закон поручает определить отдельным подзаконным актом.", "status": "CONTEXT_REQUIRED", "external": ["Portaria по жилью"]}, {"id": "art-101-n1-b", "label": "b)", "text": "Meios de subsistência suficientes para sustentar todos os membros do agrupamento familiar, sem recurso a apoios sociais, tal como definido por portaria dos membros do Governo responsáveis pelas áreas das migrações e da segurança social.", "note": "Средств должно быть достаточно для содержания всех членов семьи без обращения к социальной помощи. Как именно определяется достаточность, закон поручает установить отдельным подзаконным актом.", "status": "CONTEXT_REQUIRED", "external": ["Portaria о средствах для содержания семьи"]}]}, {"id": "art-101-n2", "label": "n.º 2", "text": "O disposto no número anterior não é aplicável ao reagrupamento familiar de refugiados.", "note": "Требования к жилью и средствам из пункта 1 не применяются к воссоединению семьи беженца.", "status": "DIRECT", "refs": ["art-101-n1"]}, {"id": "art-101-n3", "label": "n.º 3", "text": "Os familiares do requerente devem, após a concessão de autorização de residência para reagrupamento familiar, cumprir medidas de integração correspondentes à frequência de formação em língua portuguesa e de formação relativa a princípios e valores constitucionais portugueses, bem como à frequência do ensino obrigatório, no caso de menores, nos termos previstos em decreto regulamentar.", "note": "После выдачи ВНЖ по воссоединению родственники должны выполнять интеграционные меры: посещать обучение португальскому языку и обучение о принципах и конституционных ценностях Португалии; для несовершеннолетних предусмотрено также обязательное обучение. Детали должен определить decreto regulamentar.", "status": "CONTEXT_REQUIRED", "external": ["Decreto regulamentar об интеграционных мерах"]}, {"id": "art-101-n4", "label": "n.º 4", "text": "Salvo por motivo não imputável aos familiares do requerente, a renovação da autorização de residência para reagrupamento familiar depende de ser comprovado o cumprimento dos critérios e medidas a que se referem os números anteriores, incluindo quanto à não contabilização de apoios sociais, assim como o conhecimento da língua, princípios e valores constitucionais portugueses.", "note": "При продлении ВНЖ нужно подтвердить выполнение требований и мер из предыдущих пунктов, включая правило о социальной помощи, а также знание языка, принципов и конституционных ценностей Португалии. Закон делает оговорку для причин, которые нельзя поставить в вину членам семьи.", "status": "CONTEXT_REQUIRED", "refs": ["art-101-n1", "art-101-n2", "art-101-n3"]}, {"id": "art-101-n5", "label": "n.º 5", "text": "Os familiares do requerente podem ser excecionalmente dispensados do cumprimento de medidas de integração por razões humanitárias, por despacho do membro do Governo responsável pela área das migrações, atendendo ao princípio da proporcionalidade.", "note": "По гуманитарным причинам членов семьи могут в исключительном порядке освободить от интеграционных мер. Решение принимает член Правительства, отвечающий за миграцию, с учётом принципа соразмерности.", "status": "DIRECT", "related": ["art-101-n3"]}]}, {"n": "102", "title": "Entidade competente", "q": "Кто принимает решение?", "overview": "Статья определяет орган, которому закон поручает принимать решения по заявлениям о воссоединении семьи.", "provenance": "Действующая формулировка установлена Decreto-Lei n.º 41/2023, de 2 de junho и действует с 29 октября 2023 года.", "transition": "У статьи нет нумерованного пункта 1. Текст сохранён как одно ненумерованное положение.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Decreto-Lei n.º 41/2023", "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2023-213881448"]], "provisions": [{"id": "art-102-text", "label": "ненумерованное положение", "text": "A decisão dos pedidos de reagrupamento familiar compete ao conselho diretivo da AIMA, I. P., com faculdade de delegação.", "note": "Решения по заявлениям принимает правление AIMA. Это полномочие может быть делегировано.", "status": "DIRECT"}]}, {"n": "103", "title": "Pedido de reagrupamento familiar", "q": "Кто подаёт заявление и какие документы нужны?", "overview": "Статья определяет, кто подаёт заявление, отдельно регулирует ситуацию с родственниками за пределами Португалии и уже находящимися в стране, а также перечисляет документы к заявлению.", "provenance": "Формулировки с AIMA установлены Decreto-Lei n.º 41/2023. Пункт 2 затем изменён Lei n.º 61/2025 и в этой редакции применяется к процедурам и судебным процессам, начатым после 23 октября 2025 года.", "transition": "Для процедур, начатых до 23 октября 2025 года, новый пункт 2 нельзя применять автоматически. Lei n.º 61/2025 также содержала отдельное временное правило на 180 дней для родственников, уже находившихся в Португалии.", "sources": [["Консолидированная Lei n.º 23/2007", "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445"], ["Decreto-Lei n.º 41/2023", "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2023-213881448"], ["Lei n.º 61/2025", "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426"]], "provisions": [{"id": "art-103-n1", "label": "n.º 1", "text": "Cabe ao titular do direito ao reagrupamento familiar solicitar à AIMA, I. P., a entrada e residência dos membros da sua família, sempre que estes se encontrem fora do território nacional.", "note": "Если члены семьи находятся за пределами Португалии, заявление в AIMA об их въезде и проживании подаёт сам человек, имеющий право на воссоединение семьи.", "status": "DIRECT"}, {"id": "art-103-n2", "label": "n.º 2", "text": "O titular do direito ao reagrupamento familiar pode ainda requerer a residência dos familiares referidos no n.º 3 do artigo 98.º que se encontrem em território nacional e nele tenham entrado e assim permaneçam à data do pedido de reagrupamento.", "note": "Если родственник уже находится в Португалии, держатель права на воссоединение может подать заявление за родственников из пункта 3 статьи 98.º, которые въехали в Португалию и остаются здесь на дату подачи заявления.", "status": "DIRECT", "refs": ["art-98-n3"]}, {"id": "art-103-n3", "label": "n.º 3", "text": "O pedido deve ser acompanhado de:", "note": "К заявлению должны быть приложены перечисленные ниже документы.", "status": "DIRECT", "children": [{"id": "art-103-n3-a", "label": "a)", "text": "Documentos que atestem a existência de laços familiares relevantes ou da união de facto;", "note": "Документы, подтверждающие соответствующую семейную связь либо фактический союз.", "status": "DIRECT"}, {"id": "art-103-n3-b", "label": "b)", "text": "Documentos que atestem o cumprimento das condições de exercício do direito ao reagrupamento familiar;", "note": "Документы, подтверждающие выполнение применимых условий для осуществления права на воссоединение семьи. Формулировка смыслово связана с условиями статьи 101.º, но сам подпункт номер этой статьи не называет.", "status": "SYSTEMATIC", "related": ["art-101"]}, {"id": "art-103-n3-c", "label": "c)", "text": "Cópias autenticadas dos documentos de viagem dos familiares ou do parceiro de facto.", "note": "Заверенные копии паспортов или других проездных документов членов семьи либо фактического партнёра.", "status": "DIRECT"}]}, {"id": "art-103-n4", "label": "n.º 4", "text": "Quando um refugiado não puder apresentar documentos oficiais que comprovem a relação familiar, deve ser tomado em consideração outro tipo de provas da existência dessa relação.", "note": "Если беженец не может представить официальные документы о семейной связи, должны учитываться и другие доказательства существования этой связи.", "status": "DIRECT"}]}], "sources": {"consolidated": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2007-67564445", "lei61": "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426", "lei18": "https://diariodarepublica.pt/dr/detalhe/lei/18-2022-200268064", "dl41": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-2023-213881448", "lei29": "https://diariodarepublica.pt/dr/detalhe/lei/29-2012-175291"}};
+const app = document.getElementById('app');
+const flat = [];
+const byId = {};
+const reverse = {};
+let transitionContext = null;
+
+function esc(s='') {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function articleAnchor(n) { return 'art-' + n; }
+
+DATA.articles.forEach(a => {
+  const art = {id:articleAnchor(a.n), label:'Art. '+a.n+'.º', text:a.title, note:a.overview, article:a, type:'article'};
+  flat.push(art); byId[art.id]=art;
+  a.provisions.forEach(p => {
+    const p1 = {...p, article:a, type:'provision'};
+    flat.push(p1); byId[p.id]=p1;
+    (p.children||[]).forEach(c => {
+      const cc={...c, article:a, parent:p, type:'alinea'};
+      flat.push(cc); byId[c.id]=cc;
+    });
+  });
+});
+flat.forEach(x => (x.refs||[]).forEach(t => { (reverse[t] ||= []).push(x.id); }));
+
+function statusText(s) {
+  if(s==='CONTEXT_REQUIRED') return 'Норма требует дополнительного толкования или нормативного контекста.';
+  if(s==='SYSTEMATIC') return 'Пояснение основано на совместном чтении связанных положений.';
+  return 'Пояснение непосредственно следует из текста нормы.';
+}
+function xref(target, from) {
+  const t=byId[target];
+  if(!t) return `<span class="external">${esc(target)} · вне пилота</span>`;
+  return `<button class="xref" type="button" data-target="${esc(target)}" data-from="${esc(from)}">${esc(t.label)}</button>`;
+}
+function externalBlock(items=[]) {
+  if(!items.length) return '';
+  return `<div class="links-block"><div class="links-title">Внешняя нормативная зависимость</div>${items.map(x=>`<span class="external">${esc(x)} · вне пилота</span>`).join('')}</div>`;
+}
+function provisionHTML(p, child=false) {
+  const refs=(p.refs||[]).map(r=>xref(r,p.id)).join('');
+  const related=(p.related||[]).map(r=>xref(r,p.id)).join('');
+  const rev=(reverse[p.id]||[]).map(r=>xref(r,p.id)).join('');
+  const kids=(p.children||[]).map(c=>provisionHTML(c,true)).join('');
+  return `<section id="${p.id}" class="provision${child?' child':''}">
+    <div class="provision-top"><div class="provision-label">${esc(p.label)}</div><a class="deep" href="#${p.id}">ссылка на этот пункт</a></div>
+    <details><summary>ОФИЦИАЛЬНЫЙ ТЕКСТ</summary><div class="official" lang="pt">${esc(p.text)}</div></details>
+    <div class="explain"><div class="explain-title">ПОЯСНЕНИЕ ПРОСТЫМИ СЛОВАМИ</div><div>${esc(p.note)}</div><div class="status">${statusText(p.status)}</div></div>
+    ${refs?`<div class="links-block"><div class="links-title">Прямые ссылки в тексте нормы</div>${refs}</div>`:''}
+    ${related?`<div class="links-block"><div class="links-title">Системная связь, а не буквальная ссылка по номеру</div>${related}</div>`:''}
+    ${rev?`<div class="links-block"><div class="links-title">На этот элемент прямо ссылается</div>${rev}</div>`:''}
+    ${externalBlock(p.external)}
+    ${kids}
+  </section>`;
+}
+function treeItem(p) {
+  return `<li><a class="tree-link" href="#${p.id}" data-scroll="${p.id}">${esc(p.label)}</a>
+  ${(p.children||[]).length?`<ul>${p.children.map(treeItem).join('')}</ul>`:''}</li>`;
+}
+function home() {
+  transitionContext=null;
+  history.replaceState(null,'',location.pathname);
+  app.innerHTML=`<section class="hero">
+    <div class="kicker">Lei n.º 23/2007 · Artigos 98.º-103.º</div>
+    <h1>Воссоединение семьи: интерактивная карта закона</h1>
+    <p>Пилот помогает увидеть структуру норм, перейти между связанными положениями и отдельно прочитать официальный португальский текст и русское пояснение.</p>
+    <div class="notice"><strong>Редакция проверена: ${esc(DATA.checked)}.</strong> Изменения Lei n.º 61/2025 применяются к административным процедурам и судебным процессам, начатым после 23 октября 2025 года. Для более ранних дел требуется проверять применимую редакцию.</div>
+    <div class="mapline"><span class="node">98 · право и сроки</span><span>→</span><span class="node">99 · члены семьи</span><span>+</span><span class="node">100 · фактический союз</span><span>→</span><span class="node">101 · условия</span><span>→</span><span class="node">102 · кто решает</span><span>→</span><span class="node">103 · заявление</span></div>
+    <div class="meta">Схема навигационная. Она не является тестом права на воссоединение.</div>
+  </section>
+  <section class="cards">${DATA.articles.map(a=>`<button class="article-card" type="button" data-article="${a.n}"><span class="eyebrow">Artigo ${a.n}.º</span><strong lang="pt">${esc(a.title)}</strong><span>${esc(a.q)}</span></button>`).join('')}</section>
+  <div class="footer-note">Этот сайт помогает читать структуру закона и не является юридической консультацией. Для конкретной ситуации может потребоваться анализ других норм, переходных положений и обстоятельств дела.</div>`;
+  bind();
+}
+function articleView(a,target) {
+  const why = transitionContext && target===transitionContext.target ? `<div class="notice"><strong>Почему я здесь?</strong><br>Вы пришли сюда из ${esc(byId[transitionContext.from]?.label||transitionContext.from)}. Интерфейс показывает факт нормативной связи; если её правовое значение требует толкования, дополнительный вывод не делается.<br><button id="backContext" class="small-btn" type="button" style="margin-top:8px">Вернуться назад</button></div>` : '';
+  app.innerHTML=`${why}
+  <div class="article-head">
+    <div><div class="eyebrow">Artigo ${a.n}.º</div><h1 lang="pt">${esc(a.title)}</h1><div>${esc(a.q)}</div></div>
+    <a class="small-btn" href="${a.sources[0][1]}" target="_blank" rel="noopener">Официальная страница DR</a>
+  </div>
+  <div class="callout"><strong>Простыми словами</strong><div style="margin-top:6px">${esc(a.overview)}</div></div>
+  <div class="layout">
+    <aside class="toc"><strong>Структура нормы</strong><ul>${a.provisions.map(treeItem).join('')}</ul></aside>
+    <div>${a.provisions.map(p=>provisionHTML(p)).join('')}</div>
+  </div>
+  <section class="provenance"><h2>Источник / происхождение редакции</h2><p>${esc(a.provenance)}</p><p>${esc(a.transition)}</p>
+  <ul>${a.sources.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></section>
+  <div class="footer-note">Дата проверки: ${esc(DATA.checked)}. Официальный текст и русское пояснение визуально разделены; пояснение не заменяет норму.</div>`;
+  bind();
+  if(target) setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'}),10);
+}
+function go(id,from=null) {
+  const x=byId[id]; if(!x) return;
+  if(from) transitionContext={from,target:id};
+  const hash='#'+id;
+  history.pushState(null,'',hash);
+  articleView(x.article,id);
+}
+function searchView() {
+  history.replaceState(null,'',location.pathname+'#search');
+  app.innerHTML=`<section class="hero"><div class="kicker">Поиск</div><h1>Поиск по пилоту</h1><p>Ищет в официальном португальском тексте и в русских пояснениях.</p>
+  <label for="q"><strong>Запрос</strong></label><input id="q" class="searchbox" placeholder="98 n.º 3 · 98.3 · a cargo · união de facto · AIMA">
+  <div id="results"></div></section>`;
+  const q=document.getElementById('q'), res=document.getElementById('results');
+  function run() {
+    let raw=q.value.trim().toLowerCase();
+    if(!raw) {res.innerHTML='<div class="meta">Введите номер нормы, термин или фразу.</div>';return;}
+    raw=raw.replace(/(\d+)\.(\d+)/g,'$1 n.º $2');
+    const tokens=raw.split(/\s+/).filter(Boolean);
+    const hits=flat.filter(x=>{
+      const hay=[x.article?.n,x.label,x.text,x.note,x.id,x.article?.title,x.article?.overview].filter(Boolean).join(' ').toLowerCase();
+      return tokens.every(t=>hay.includes(t));
+    }).slice(0,40);
+    res.innerHTML=hits.length?hits.map(x=>`<button class="result" type="button" data-result="${x.id}"><span class="eyebrow">Artigo ${x.article.n}.º → ${esc(x.label||'статья')}</span><strong style="display:block;margin-top:3px">${esc((x.text||x.article.title).slice(0,220))}</strong><span class="meta">Совпадение: официальный текст и/или пояснение.</span></button>`).join(''):'<div class="meta">Совпадений нет.</div>';
+    bind();
+  }
+  q.addEventListener('input',run); q.focus(); run();
+}
+function aboutView() {
+  history.replaceState(null,'',location.pathname+'#about');
+  app.innerHTML=`<section class="hero"><div class="kicker">О проекте</div><h1>Что делает этот пилот</h1></section>
+  <div class="about-grid">
+    <div class="panel"><strong>Цель</strong><p>Показать структуру Artigos 98.º-103.º Lei n.º 23/2007, их внутренние связи, официальный текст и понятные пояснения.</p></div>
+    <div class="panel"><strong>Не является</strong><p>Юридической консультацией, автоматической проверкой права на воссоединение, прогнозом решения AIMA или заменой анализа конкретного дела.</p></div>
+    <div class="panel"><strong>Перевод и пояснения</strong><p>В русских пояснениях используются русские формулировки. Португальский термин сохраняется в официальном тексте и используется в пояснении только когда его перевод может исказить юридический смысл.</p></div>
+    <div class="panel"><strong>Вне пилота</strong><p>Полный Decreto Regulamentar, полный анализ portarias, полноценные страницы статей за пределами 98.º-103.º, административная практика AIMA и персональные рекомендации.</p></div>
+  </div>
+  <section class="provenance"><h2>Официальные источники</h2><ul>
+  <li><a target="_blank" rel="noopener" href="${DATA.sources.consolidated}">Lei n.º 23/2007 — консолидированная редакция</a></li>
+  <li><a target="_blank" rel="noopener" href="${DATA.sources.lei61}">Lei n.º 61/2025</a></li>
+  <li><a target="_blank" rel="noopener" href="${DATA.sources.dl41}">Decreto-Lei n.º 41/2023</a></li>
+  <li><a target="_blank" rel="noopener" href="${DATA.sources.lei18}">Lei n.º 18/2022 — републикация</a></li>
+  <li><a target="_blank" rel="noopener" href="${DATA.sources.lei29}">Lei n.º 29/2012</a></li>
+  </ul></section>
+  <div class="footer-note">Редакция проверена: ${esc(DATA.checked)}.</div>`;
+}
+function bind() {
+  document.querySelectorAll('[data-article]').forEach(b=>b.addEventListener('click',()=>go(articleAnchor(b.dataset.article))));
+  document.querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.result)));
+  document.querySelectorAll('.xref').forEach(b=>b.addEventListener('click',()=>go(b.dataset.target,b.dataset.from)));
+  document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); const id=a.dataset.scroll; history.replaceState(null,'','#'+id); document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}));
+  document.getElementById('backContext')?.addEventListener('click',()=>{const f=transitionContext?.from;transitionContext=null;if(f)go(f);});
+}
+document.getElementById('homeBtn').addEventListener('click',home);
+document.getElementById('searchBtn').addEventListener('click',searchView);
+document.getElementById('aboutBtn').addEventListener('click',aboutView);
+window.addEventListener('popstate',route);
+function route() {
+  const h=location.hash.slice(1);
+  if(!h) return home();
+  if(h==='search') return searchView();
+  if(h==='about') return aboutView();
+  if(byId[h]) return articleView(byId[h].article,h);
+  home();
+}
+route();
+</script>
+</body>
+</html>
