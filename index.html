@@ -162,7 +162,7 @@ function home() {
     <p>Пилот помогает увидеть структуру норм, перейти между связанными положениями и отдельно прочитать официальный португальский текст и русское пояснение.</p>
     <div class="notice"><strong>Редакция проверена: ${esc(DATA.checked)}.</strong> Изменения Lei n.º 61/2025 применяются к административным процедурам и судебным процессам, начатым после 23 октября 2025 года. Для более ранних дел требуется проверять применимую редакцию.</div>
     <div class="mapline"><span class="node">98 · право и сроки</span><span>→</span><span class="node">99 · члены семьи</span><span>+</span><span class="node">100 · фактический союз</span><span>→</span><span class="node">101 · условия</span><span>→</span><span class="node">102 · кто решает</span><span>→</span><span class="node">103 · заявление</span></div>
-    <div class="meta">Схема навигационная. Она не является тестом права на воссоединение.</div>
+    <div class="meta">Эта схема предназначена для навигации. Она не является тестом права на воссоединение.</div>
   </section>
   <section class="cards">${DATA.articles.map(a=>`<button class="article-card" type="button" data-article="${a.n}"><span class="eyebrow">Artigo ${a.n}.º</span><strong lang="pt">${esc(a.title)}</strong><span>${esc(a.q)}</span></button>`).join('')}</section>
   <div class="footer-note">Этот сайт помогает читать структуру закона и не является юридической консультацией. Для конкретной ситуации может потребоваться анализ других норм, переходных положений и обстоятельств дела.</div>`;
